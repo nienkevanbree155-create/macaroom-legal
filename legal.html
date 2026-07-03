@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SugarSpace — Juridische Documenten</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F5F5F0;
+    --card:#FFFFFF;
+    --ink:#1A1A1A;
+    --muted:#9B9B9B;
+    --border:#E8E4DC;
+    --accent:#C9A84C;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:48px 24px 96px;}
+
+  /* Koptekst */
+  header.doc{
+    text-align:center;
+    padding-bottom:32px;
+    margin-bottom:40px;
+    border-bottom:1px solid var(--border);
+  }
+  header.doc .brand{
+    font-family:'Playfair Display',serif;
+    font-size:34px;
+    font-weight:700;
+    letter-spacing:0.01em;
+    margin:0 0 6px;
+  }
+  header.doc .brand .gold{color:var(--accent);}
+  header.doc .subtitle{
+    font-family:'Playfair Display',serif;
+    font-size:18px;
+    font-weight:500;
+    color:var(--ink);
+    margin:0 0 16px;
+  }
+  header.doc .meta{
+    font-size:13px;
+    color:var(--muted);
+    line-height:1.7;
+  }
+
+  /* Inhoudsopgave */
+  nav.toc{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:24px 28px;
+    margin-bottom:48px;
+    box-shadow:0 2px 12px rgba(0,0,0,0.04);
+  }
+  nav.toc h2{
+    font-family:'DM Sans',sans-serif;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin:0 0 14px;
+  }
+  nav.toc ol{margin:0;padding:0;list-style:none;counter-reset:toc;}
+  nav.toc li{counter-increment:toc;margin:0 0 8px;padding:0;}
+  nav.toc li:last-child{margin-bottom:0;}
+  nav.toc a{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    text-decoration:none;
+    color:var(--ink);
+    font-size:15px;
+    padding:4px 0;
+  }
+  nav.toc a:hover{color:var(--accent);}
+  nav.toc a::before{
+    content:counter(toc);
+    font-family:'Playfair Display',serif;
+    font-weight:600;
+    color:var(--accent);
+    min-width:20px;
+  }
+  nav.toc .tag{
+    font-size:10px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--accent);
+    border:1px solid var(--accent);
+    border-radius:100px;
+    padding:1px 8px;
+    margin-left:auto;
+    white-space:nowrap;
+    align-self:center;
+  }
+
+  /* Secties */
+  section{margin-bottom:56px;scroll-margin-top:24px;}
+  h2.section-title{
+    font-family:'Playfair Display',serif;
+    font-size:25px;
+    font-weight:700;
+    margin:0 0 4px;
+    padding-top:12px;
+  }
+  .section-meta{
+    font-size:12px;
+    color:var(--muted);
+    margin:0 0 20px;
+    padding-bottom:16px;
+    border-bottom:1px solid var(--border);
+  }
+  h3{
+    font-family:'DM Sans',sans-serif;
+    font-size:16px;
+    font-weight:700;
+    margin:28px 0 8px;
+    color:var(--ink);
+  }
+  p{margin:0 0 14px;}
+  ul{margin:0 0 16px;padding-left:22px;}
+  li{margin:0 0 7px;}
+  strong{font-weight:700;}
+  a.inline{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent);}
+
+  /* "Nieuw per 2 aug 2026"-callout */
+  .callout{
+    background:#FBF7EC;
+    border:1px solid var(--accent);
+    border-radius:10px;
+    padding:12px 16px;
+    margin:0 0 18px;
+    font-size:14px;
+  }
+  .callout::before{
+    content:"▶ NIEUW per 2 augustus 2026";
+    display:block;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:0.07em;
+    color:var(--accent);
+    margin-bottom:4px;
+  }
+
+  /* Voorbeeld-label (cursief kader) */
+  .example{
+    font-style:italic;
+    color:#5c5c5c;
+    background:var(--bg);
+    border-left:3px solid var(--accent);
+    padding:10px 16px;
+    margin:0 0 16px;
+    border-radius:0 8px 8px 0;
+    font-size:14px;
+  }
+
+  /* Tabellen */
+  .table-scroll{overflow-x:auto;margin:0 0 18px;}
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:14px;
+    background:var(--card);
+    border-radius:10px;
+    overflow:hidden;
+  }
+  th,td{
+    text-align:left;
+    padding:10px 14px;
+    border:1px solid var(--border);
+    vertical-align:top;
+  }
+  th{
+    background:#FBF9F4;
+    font-weight:700;
+    font-size:12px;
+    letter-spacing:0.03em;
+  }
+
+  /* Footer */
+  footer.doc{
+    text-align:center;
+    margin-top:64px;
+    padding-top:32px;
+    border-top:1px solid var(--border);
+    font-size:12px;
+    color:var(--muted);
+    line-height:1.8;
+  }
+  .review-note{
+    background:#FBF7EC;
+    border:1px solid var(--accent);
+    border-radius:10px;
+    padding:14px 18px;
+    margin:32px 0 0;
+    font-size:13px;
+    color:var(--ink);
+    text-align:left;
+  }
+  .review-note strong{color:var(--accent);}
+  .star{color:var(--accent);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="doc">
+    <p class="brand">Sugar<span class="gold">Space</span></p>
+    <p class="subtitle">Juridische Documenten</p>
+    <p class="meta">
+      Versie 2.1 &nbsp;•&nbsp; 30 juni 2026 &nbsp;•&nbsp; Uitsluitend geldig binnen de Europese Unie<br>
+      Conform: AVG/GDPR (2016/679) • EU AI Act (2024/1689) • Digital Services Act (2022/2065)<br>
+      Inclusief verplichtingen die ingaan op 2 augustus 2026
+    </p>
+  </header>
+
+  <nav class="toc">
+    <h2>Inhoudsopgave</h2>
+    <ol>
+      <li><a href="#aansprakelijkheid">Aansprakelijkheidsverklaring</a></li>
+      <li><a href="#voorwaarden">Algemene Voorwaarden</a></li>
+      <li><a href="#privacy">Privacybeleid</a></li>
+      <li><a href="#ai-transparantie">AI-Transparantieverklaring <span class="tag">Nieuw</span></a></li>
+      <li><a href="#ai-register">AI-Register <span class="tag">Nieuw</span></a></li>
+      <li><a href="#risicoclassificatie">Risicoclassificatieverklaring <span class="tag">Nieuw</span></a></li>
+    </ol>
+  </nav>
+
+  <!-- 1 -->
+  <section id="aansprakelijkheid">
+    <h2 class="section-title">1. Aansprakelijkheidsverklaring</h2>
+    <p class="section-meta">Liability Disclaimer · Versie 2.0 | Ingangsdatum: 13 mei 2026</p>
+
+    <h3>1.1 Aard van de adviezen</h3>
+    <p>SugarSpace biedt AI-gestuurde stijl- en productadviezen uitsluitend ter inspiratie en oriëntatie. Alle kleurmatches, stijlsuggesties, productaanbevelingen en gelijkenis-indices (de “Likeness Index”) zijn indicatief van aard en worden gegenereerd op basis van statistische modellen en visuele analyse. Zij vormen geen garantie voor een exact overeenkomend resultaat in jouw specifieke ruimte of leefomgeving.</p>
+    <div class="callout">Alle AI-gegenereerde adviezen zijn als zodanig gelabeld in de app (EU AI Act art. 50).</div>
+
+    <h3>1.2 Kleurverschillen en materiaalbeleving</h3>
+    <p>Kleuren, texturen en materialen kunnen op een beeldscherm significant afwijken van de werkelijke verschijning in een fysieke ruimte. Factoren die tot verschillen kunnen leiden:</p>
+    <ul>
+      <li>de kalibratie en het kleurprofiel van jouw scherm of mobiel apparaat;</li>
+      <li>de belichting in jouw ruimte (daglicht, kunstlicht, richting);</li>
+      <li>de perceptie van kleur in combinatie met andere aanwezige elementen;</li>
+      <li>productiebatches en materiaalvariaties bij de fabrikant.</li>
+    </ul>
+    <p>SugarSpace aanvaardt geen aansprakelijkheid voor kleurverschillen die tot ontevredenheid of terugzending van producten leiden.</p>
+
+    <h3>1.3 Aankoopbeslissingen en retailerrelaties</h3>
+    <p>De feitelijke aankoop vindt te allen tijde rechtstreeks plaats via de website of winkel van de betreffende retailer. SugarSpace is geen partij bij de koopovereenkomst en draagt geen verantwoordelijkheid voor:</p>
+    <ul>
+      <li>de juistheid van prijzen, beschikbaarheid of productspecificaties op retailerplatforms;</li>
+      <li>de kwaliteit, levering, retourvoorwaarden of klantenservice van retailers;</li>
+      <li>miskopen als gevolg van onjuiste of onvolledige productinformatie bij de retailer;</li>
+      <li>wijzigingen in productassortiment of prijsstelling na het moment van aanbeveling.</li>
+    </ul>
+    <p>Wij raden gebruikers uitdrukkelijk aan voor een definitieve aankoopbeslissing altijd de productpagina van de retailer te raadplegen en bij twijfel een staal of monster op te vragen.</p>
+
+    <h3>1.4 AI-model beperkingen (EU AI Act – Artikel 13 &amp; 50)</h3>
+    <p>Overeenkomstig de EU AI Act informeren wij gebruikers dat:</p>
+    <ul>
+      <li>de AI-modellen die SugarSpace inzet — waaronder OpenAI GPT-4o voor beeldanalyse — worden geclassificeerd als systemen met beperkt risico (zie Risicoclassificatieverklaring, sectie 6);</li>
+      <li>AI-aanbevelingen zijn gebaseerd op patronen in trainingsdata en weerspiegelen niet altijd de individuele smaak of fysieke eigenschappen van een specifieke ruimte;</li>
+      <li>gebruikers te allen tijde het recht hebben een aanbeveling naast zich neer te leggen en menselijk oordeel te laten prevaleren;</li>
+      <li>alle door AI gegenereerde content in de app is voorzien van een zichtbaar AI-label conform artikel 50 van de EU AI Act.</li>
+    </ul>
+
+    <h3>1.5 Beperking van aansprakelijkheid</h3>
+    <p>Voor zover wettelijk toegestaan is de aansprakelijkheid van SugarSpace B.V. voor directe of indirecte schade uitdrukkelijk uitgesloten. Deze uitsluiting laat onverlet de wettelijke aansprakelijkheid die op grond van dwingend recht niet kan worden uitgesloten.</p>
+  </section>
+
+  <!-- 2 -->
+  <section id="voorwaarden">
+    <h2 class="section-title">2. Algemene Voorwaarden</h2>
+    <p class="section-meta">Terms of Service · Versie 2.0 | Ingangsdatum: 13 mei 2026</p>
+
+    <h3>2.1 Partijen en toepasselijkheid</h3>
+    <p>Deze Algemene Voorwaarden zijn van toepassing op het gebruik van SugarSpace, aangeboden door SugarSpace B.V., gevestigd in de Europese Unie. Door de app te gebruiken ga je akkoord met deze voorwaarden.</p>
+
+    <h3>2.2 EU-Only clausule — geografische beperking</h3>
+    <p>SugarSpace is uitsluitend beschikbaar voor en gericht op gebruikers die woonachtig zijn in een lidstaat van de Europese Unie. Gebruik van de dienst buiten de EU is niet toegestaan. Wij behouden ons het recht voor om toegang te beperken of accounts te deactiveren van gebruikers buiten de EU.</p>
+
+    <h3>2.3 Toegangsniveaus</h3>
+    <ul>
+      <li><strong>Gratis:</strong> de volledige app is kosteloos te gebruiken, inclusief de anonieme scan zonder account. Voor het opslaan van favorieten en projecten is een (gratis) account nodig.</li>
+      <li><strong>Legacy/Influencer:</strong> toegang op uitnodiging, gekoppeld aan een apparaat (Device-Lock).</li>
+    </ul>
+
+    <h3>2.4 Affiliate- en commissiemodel — transparantie</h3>
+    <p>SugarSpace werkt samen met retailers en affiliate-netwerken. Wanneer je via SugarSpace doorklinkt naar een retailer en een aankoop doet, kan SugarSpace een commissie ontvangen (doorgaans 3–10%). Deze commissie wordt betaald door de retailer, niet door jou.</p>
+    <p>Voor doorverwijzingen naar tweedehands- en pre-loved-platforms ontvangt SugarSpace geen commissie; deze worden uitsluitend aangeboden als duurzaam alternatief voor de gebruiker.</p>
+    <p>Conform de Digital Services Act (DSA) en de EU Richtlijn Oneerlijke Handelspraktijken informeren wij je dat:</p>
+    <ul>
+      <li>productaanbevelingen mede tot stand kunnen komen op basis van de beschikbaarheid van een affiliate-koppeling;</li>
+      <li>de volgorde en zichtbaarheid van producten (affiliate-first ranking) beïnvloed kan worden door commerciële samenwerkingen;</li>
+      <li>deze commerciële relatie geen invloed heeft op de AI-kwaliteitsscore of de Likeness Index.</li>
+    </ul>
+
+    <h3>2.5 Uploaden van foto’s</h3>
+    <p>Door het uploaden van een foto verklaar je:</p>
+    <ul>
+      <li>dat je de rechthebbende bent, of aantoonbaar toestemming hebt van de rechthebbende;</li>
+      <li>dat de foto geen persoonsgegevens bevat van derden zonder hun toestemming;</li>
+      <li>dat de foto geen content bevat die in strijd is met de wet of de openbare orde.</li>
+    </ul>
+    <p>Het is niet toegestaan foto’s te uploaden van publieke of commerciële ruimtes zonder toestemming van de eigenaar, of van beschermd auteursrechtelijk werk zonder uitdrukkelijke licentie.</p>
+
+    <h3>2.6 AI-transparantie — verplichte melding (EU AI Act art. 50, per 2 aug 2026)</h3>
+    <div class="callout">Verplicht per 2 augustus 2026 conform EU AI Act artikel 50.</div>
+    <p>SugarSpace maakt gebruik van AI-systemen voor de analyse van geüploade foto’s en het genereren van productaanbevelingen. Conform artikel 50 van de EU AI Act gelden de volgende transparantieverplichtingen:</p>
+    <ul>
+      <li>Alle door AI gegenereerde inhoud (stijladviezen, productmatches, Likeness Index-scores) is in de app zichtbaar gemarkeerd met het label “Gegenereerd door AI” of een gelijkwaardig symbool.</li>
+      <li>Gebruikers worden bij het eerste gebruik en in deze voorwaarden expliciet geïnformeerd dat de aanbevelingen worden gegenereerd door een AI-systeem, niet door een menselijke curator.</li>
+      <li>SugarSpace garandeert dat geen enkel AI-systeem wordt ingezet dat gebruikers manipuleert, onderbewust beïnvloedt, of gedrag aanmoedigt dat tegen hun belangen ingaat.</li>
+    </ul>
+
+    <h3>2.7 Intellectueel eigendom</h3>
+    <p>Alle content, algoritmen, modellen en merkidentiteit van SugarSpace zijn intellectueel eigendom van SugarSpace B.V. of haar licentiegevers. Het is niet toegestaan content te kopiëren, te reverse-engineeren of commercieel te exploiteren zonder schriftelijke toestemming.</p>
+
+    <h3>2.8 Wijzigingen en beëindiging</h3>
+    <p>Materiële wijzigingen in deze voorwaarden worden minimaal 14 dagen van tevoren per e-mail aangekondigd. Voortgezet gebruik na de ingangsdatum geldt als aanvaarding.</p>
+
+    <h3>2.9 Toepasselijk recht</h3>
+    <p>Op deze voorwaarden is Nederlands recht van toepassing. Geschillen worden bij voorkeur opgelost via bemiddeling. Indien bemiddeling niet slaagt, zijn de bevoegde rechters in Nederland exclusief bevoegd, tenzij de gebruiker als consument aanspraak kan maken op de rechter van zijn woonplaats.</p>
+  </section>
+
+  <!-- 3 -->
+  <section id="privacy">
+    <h2 class="section-title">3. Privacybeleid</h2>
+    <p class="section-meta">Versie 2.0 | Ingangsdatum: 13 mei 2026 | Conform AVG/GDPR (Verordening 2016/679)</p>
+
+    <h3>3.1 Verwerkingsverantwoordelijke</h3>
+    <p>SugarSpace B.V. is de verwerkingsverantwoordelijke. Contact: <a class="inline" href="mailto:privacy@sugarspace.app">privacy@sugarspace.app</a></p>
+
+    <h3>3.2 Welke gegevens verwerken wij?</h3>
+    <ul>
+      <li><strong>Accountgegevens:</strong> e-mailadres, gebruikersnaam, abonnementsstatus, aanmeldingsdatum.</li>
+      <li><strong>Foto’s van interieurs:</strong> geüploade afbeeldingen voor AI-analyse.</li>
+      <li><strong>Gebruiksgegevens:</strong> sessie-informatie, klikgedrag, gescande stijlen, opgeslagen moodboards.</li>
+      <li><strong>Apparaatgegevens:</strong> browser fingerprint en apparaat-ID (voor Device-Lock).</li>
+    </ul>
+
+    <h3>3.3 Doeleinden en grondslagen (AVG art. 6)</h3>
+    <ul>
+      <li><strong>Uitvoering van overeenkomst</strong> (art. 6 lid 1 sub b): accountbeheer, toegangsverlening, abonnementsadministratie.</li>
+      <li><strong>Gerechtvaardigd belang</strong> (art. 6 lid 1 sub f): beveiliging, fraudepreventie, kwaliteitsverbetering op basis van geanonimiseerde data.</li>
+      <li><strong>Toestemming</strong> (art. 6 lid 1 sub a): voor gebruik van geüploade foto’s bij AI-analyse. Intrekbaar op elk moment.</li>
+      <li><strong>Wettelijke verplichting</strong> (art. 6 lid 1 sub c): fiscale en administratieve bewaarplichten.</li>
+    </ul>
+
+    <h3>3.4 Verwerking van kamerfoto’s en AI-modellen</h3>
+    <p>Geüploade kamerfoto’s worden doorgezonden aan OpenAI (GPT-4o) op basis van een verwerkersovereenkomst (DPA). OpenAI verwerkt de afbeeldingen uitsluitend voor de gevraagde analyse en gebruikt ze niet voor training van publieke modellen, conform de zakelijke API-voorwaarden van OpenAI.</p>
+    <p>Kamerfoto’s worden na verwerking maximaal 30 dagen bewaard, tenzij je het project opslaat in je Privé Studio. Wij verwerken geen biometrische data of gezichten als onderdeel van geüploade foto’s.</p>
+
+    <h3>3.5 Doorgifte buiten de EU</h3>
+    <p>OpenAI is gevestigd in de VS. Doorgifte vindt plaats op basis van Standaard Contractuele Clausules (SCC’s) goedgekeurd door de Europese Commissie. Kopie beschikbaar via <a class="inline" href="mailto:privacy@sugarspace.app">privacy@sugarspace.app</a>.</p>
+
+    <h3>3.6 Bewaartermijnen</h3>
+    <ul>
+      <li>Accountgegevens: actieve periode + maximaal 12 maanden na beëindiging.</li>
+      <li>Kamerfoto’s (eenmalige scan): maximaal 30 dagen.</li>
+      <li>Opgeslagen projecten en moodboards: tot verwijdering van het account.</li>
+      <li>Financiële gegevens: 7 jaar conform wettelijke bewaarplicht.</li>
+    </ul>
+
+    <h3>3.7 Jouw rechten (AVG)</h3>
+    <ul>
+      <li><strong>Recht op inzage</strong> (art. 15): opvragen welke gegevens wij verwerken.</li>
+      <li><strong>Recht op rectificatie</strong> (art. 16): onjuiste gegevens laten corrigeren.</li>
+      <li><strong>Recht op verwijdering — “Recht op Vergetelheid”</strong> (art. 17): volledig verwijderen van gegevens en account binnen 30 dagen. Uitzondering: wettelijke bewaarplicht.</li>
+      <li><strong>Recht op beperking van verwerking</strong> (art. 18).</li>
+      <li><strong>Recht op gegevensoverdraagbaarheid</strong> (art. 20).</li>
+      <li><strong>Recht van bezwaar</strong> (art. 21).</li>
+    </ul>
+    <p>Verzoeken indienen via <a class="inline" href="mailto:privacy@sugarspace.app">privacy@sugarspace.app</a>. Klachten bij de Autoriteit Persoonsgegevens (autoriteitpersoonsgegevens.nl).</p>
+
+    <h3>3.8 Beveiliging</h3>
+    <p>SugarSpace past versleutelde opslag toe via Supabase (PostgreSQL met TLS), beperkte toegangsrechten via Row Level Security (RLS) en regelmatige beveiligingsaudits.</p>
+
+    <h3>3.9 Cookies</h3>
+    <p>SugarSpace gebruikt functionele cookies voor sessiebeheer en authenticatie. Geen tracking-cookies voor advertentiedoeleinden. Affiliate-links kunnen worden gevolgd door retailer-netwerken conform hun eigen privacybeleid.</p>
+  </section>
+
+  <!-- 4 -->
+  <section id="ai-transparantie">
+    <h2 class="section-title">4. AI-Transparantieverklaring</h2>
+    <p class="section-meta">EU AI Act Artikel 50 · Versie 1.0 | Ingangsdatum: 2 augustus 2026</p>
+    <div class="callout">Verplicht per 2 augustus 2026 — EU AI Act Artikel 50.</div>
+
+    <h3>4.1 Doel van dit document</h3>
+    <p>Dit document voldoet aan de transparantieverplichtingen van Artikel 50 van de EU AI Act (Verordening 2024/1689). SugarSpace informeert gebruikers hiermee expliciet over het gebruik van AI-systemen, de aard van AI-gegenereerde content en de rechten van gebruikers in dit kader.</p>
+
+    <h3>4.2 Welke AI-systemen gebruikt SugarSpace?</h3>
+    <p>SugarSpace maakt gebruik van de volgende AI-systemen:</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Systeem</th><th>Aanbieder</th><th>Risiconiveau</th><th>Toepassing</th></tr></thead>
+        <tbody>
+          <tr><td>GPT-4o Vision</td><td>OpenAI (VS)</td><td>Beperkt risico</td><td>Analyse van geüploade interieurfoto’s, genereren van stijladviezen en productmatches</td></tr>
+          <tr><td>SugarSpace Matching Engine</td><td>SugarSpace B.V.</td><td>Beperkt risico</td><td>Berekening Likeness Index, rangschikking productresultaten</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4.3 Welke content is AI-gegenereerd?</h3>
+    <p>De volgende onderdelen van SugarSpace worden (deels) gegenereerd door AI-systemen en zijn in de app als zodanig gelabeld:</p>
+    <ul>
+      <li>Stijladvies en esthetiek-label (bijv. “Warme texturen &amp; Organische vormen”) — gegenereerd door GPT-4o op basis van de geüploade foto.</li>
+      <li>Likeness Index-score (bijv. “96% Gelijkenis”) — berekend door de SugarSpace Matching Engine.</li>
+      <li>Productaanbevelingen en rangschikking — bepaald door een combinatie van AI-analyse en affiliate-ranking.</li>
+      <li>Budget-O-Meter berekening — automatische berekening op basis van geselecteerde producten.</li>
+    </ul>
+
+    <h3>4.4 Labeling in de app (art. 50 EU AI Act)</h3>
+    <p>Conform Artikel 50 lid 4 van de EU AI Act worden alle AI-gegenereerde adviezen en scores in de app voorzien van een zichtbaar label. Dit label verschijnt:</p>
+    <ul>
+      <li>bij elk stijladvies op de resultatenpagina (“Jouw matches”);</li>
+      <li>bij elke Likeness Index-score op productkaarten;</li>
+      <li>in de onboarding bij het eerste gebruik van de AI-scanfunctie.</li>
+    </ul>
+    <div class="example">Voorbeeld van het label in de app: “Dit advies is gegenereerd door een AI-systeem. Het is indicatief van aard en vormt geen professioneel interieuradvies.”</div>
+
+    <h3>4.5 Menselijk toezicht en correctie</h3>
+    <p>SugarSpace garandeert dat:</p>
+    <ul>
+      <li>geen enkel AI-systeem volledig autonome beslissingen neemt die de gebruiker binden — alle aanbevelingen zijn informatief;</li>
+      <li>gebruikers te allen tijde aanbevelingen kunnen negeren, filteren of verwijderen;</li>
+      <li>het curatorteam van SugarSpace periodiek steekproeven uitvoert op de kwaliteit van AI-gegenereerde tags en scores.</li>
+    </ul>
+
+    <h3>4.6 Contact voor AI-gerelateerde vragen</h3>
+    <p>Voor vragen over het gebruik van AI-systemen door SugarSpace, of om een klacht in te dienen over een AI-gegenereerde aanbeveling: <a class="inline" href="mailto:ai@sugarspace.app">ai@sugarspace.app</a></p>
+  </section>
+
+  <!-- 5 -->
+  <section id="ai-register">
+    <h2 class="section-title">5. AI-Register</h2>
+    <p class="section-meta">EU AI Act — intern register voor deployers · Versie 1.0 | Aangemaakt: 13 mei 2026 | Beheerder: SugarSpace B.V.</p>
+    <div class="callout">Verplicht per 2 augustus 2026 — EU AI Act, intern register voor deployers.</div>
+
+    <h3>5.1 Doel</h3>
+    <p>Dit AI-register geeft een overzicht van alle AI-systemen die SugarSpace inzet. Het is opgesteld conform de vereisten voor deployers (gebruiksverantwoordelijken) onder de EU AI Act. Dit register dient als intern compliance-document en is op verzoek beschikbaar voor toezichthouders.</p>
+
+    <h3>5.2 Overzicht AI-systemen</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Systeem</th><th>Aanbieder</th><th>Risiconiveau</th><th>Doel &amp; verwerkte data</th></tr></thead>
+        <tbody>
+          <tr><td>OpenAI GPT-4o Vision API</td><td>OpenAI, L.L.C. (VS)</td><td>Beperkt risico</td><td>Analyse van geüploade interieurfoto’s. Verwerkte data: JPEG/PNG-afbeeldingen, productnaam, categorie, retailer-URL.</td></tr>
+          <tr><td>SugarSpace Matching Engine (intern)</td><td>SugarSpace B.V.</td><td>Beperkt risico</td><td>Berekening Likeness Index en productrangschikking op basis van style_tags uit Supabase-database.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>5.3 Contractuele basis voor verwerkers</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Aanbieder</th><th>Contractuele basis</th><th>Doorgifte buiten EU</th></tr></thead>
+        <tbody>
+          <tr><td>OpenAI</td><td>Data Processing Agreement (DPA) + SCC’s</td><td>Ja — VS, op basis van SCC’s (EC-besluit 2021/914)</td></tr>
+          <tr><td>Supabase</td><td>Data Processing Agreement (DPA)</td><td>Nee — EU-hosting (Frankfurt)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>5.4 Beheer en actualisering</h3>
+    <p>Dit register wordt bijgehouden door de compliance-verantwoordelijke van SugarSpace B.V. Bij ingebruikneming van een nieuw AI-systeem wordt het register binnen 30 dagen bijgewerkt. Het register wordt minimaal jaarlijks geëvalueerd.</p>
+    <p>Contactpersoon register: <a class="inline" href="mailto:compliance@sugarspace.app">compliance@sugarspace.app</a></p>
+  </section>
+
+  <!-- 6 -->
+  <section id="risicoclassificatie">
+    <h2 class="section-title">6. Risicoclassificatieverklaring</h2>
+    <p class="section-meta">EU AI Act — risicogebaseerde aanpak · Versie 1.0 | Opgesteld: 13 mei 2026</p>
+    <div class="callout">Verplicht per 2 augustus 2026 — EU AI Act, risicogebaseerde aanpak.</div>
+
+    <h3>6.1 Doel</h3>
+    <p>Dit document legt de risicoclassificatie van de AI-systemen van SugarSpace vast conform de risicogebaseerde aanpak van de EU AI Act (Verordening 2024/1689, Bijlage III). Het document dient als intern compliance-bewijs en is beschikbaar voor toezichthouders op verzoek.</p>
+
+    <h3>6.2 Classificatie: Beperkt risico</h3>
+    <p>SugarSpace heeft de door haar ingezette AI-systemen getoetst aan de vier risicocategorieën van de EU AI Act:</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Categorie</th><th>Definitie</th><th>Van toepassing op SugarSpace?</th></tr></thead>
+        <tbody>
+          <tr><td>Onaanvaardbaar risico</td><td>Verboden AI: sociale scoring, manipulatie, massa-surveillance</td><td>Nee — SugarSpace zet geen verboden AI in</td></tr>
+          <tr><td>Hoog risico (Bijlage III)</td><td>AI bij sollicitaties, krediet, medische diagnoses, rechtsbeslissingen, onderwijs</td><td>Nee — SugarSpace betreft interieuradvisering zonder impact op fundamentele rechten</td></tr>
+          <tr><td>Beperkt risico</td><td>AI-chatbots, content-generatoren, aanbevelingssystemen — transparantieverplichting</td><td>JA — van toepassing op SugarSpace</td></tr>
+          <tr><td>Minimaal risico</td><td>Spamfilters, spelletjes, productiviteitstools</td><td>Nee — SugarSpace zet geen systemen in deze categorie in</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>6.3 Motivatie classificatie “Beperkt risico”</h3>
+    <p>SugarSpace wordt geclassificeerd als beperkt-risico AI-systeem op grond van de volgende overwegingen:</p>
+    <ul>
+      <li>SugarSpace neemt geen beslissingen die fundamentele rechten van gebruikers beïnvloeden (geen kredietverlening, geen arbeidsmarkt, geen overheidsbesluiten, geen medische toepassing).</li>
+      <li>Alle AI-aanbevelingen zijn indicatief en informatief van aard; de eindkeuze ligt volledig bij de gebruiker.</li>
+      <li>SugarSpace verwerkt geen biometrische data en geen bijzondere categorieën van persoonsgegevens. De dienst is gericht op volwassen gebruikers en niet op minderjarigen.</li>
+      <li>De toepassing valt niet onder een van de hoog-risico categorieën van Bijlage III van de EU AI Act.</li>
+    </ul>
+
+    <h3>6.4 Van toepassing zijnde verplichtingen (beperkt risico)</h3>
+    <p>Als aanbieder van een beperkt-risico AI-systeem gelden de volgende verplichtingen, die SugarSpace naleeft:</p>
+    <ul>
+      <li><strong>Transparantieplicht</strong> (art. 50): AI-gegenereerde content is gelabeld — zie AI-Transparantieverklaring (sectie 4).</li>
+      <li><strong>AI-geletterdheid</strong> (art. 4): medewerkers van SugarSpace die met AI-systemen werken zijn aantoonbaar geïnformeerd over de werking en risico’s van de ingezette systemen.</li>
+      <li><strong>AI-register</strong> (intern): bijgehouden conform sectie 5 van dit document.</li>
+      <li><strong>Verwerkersovereenkomsten:</strong> afgesloten met OpenAI en Supabase conform AVG en EU AI Act vereisten.</li>
+    </ul>
+
+    <h3>6.5 Wat SugarSpace niet hoeft te doen</h3>
+    <p>Op grond van de classificatie als beperkt-risico systeem zijn de volgende verplichtingen niet van toepassing:</p>
+    <ul>
+      <li>Conformiteitsbeoordeling door een aangemelde instantie (Notified Body) — niet vereist voor beperkt-risico systemen.</li>
+      <li>Registratie in de EU AI-databank — verplicht alleen voor hoog-risico systemen.</li>
+      <li>CE-markering voor AI — niet van toepassing.</li>
+      <li>Uitgebreide technische documentatie conform Bijlage IV — niet verplicht.</li>
+    </ul>
+
+    <h3>6.6 Jaarlijkse herbeoordeling</h3>
+    <p>SugarSpace verbindt zich ertoe de risicoclassificatie jaarlijks te herbeoordelen, en direct bij:</p>
+    <ul>
+      <li>uitbreiding van de functionaliteit naar nieuwe toepassingsgebieden;</li>
+      <li>ingebruikneming van nieuwe AI-modellen of -aanbieders;</li>
+      <li>materiële wijzigingen in de EU AI Act of bijbehorende richtsnoeren van de Europese Commissie.</li>
+    </ul>
+    <p>Verantwoordelijke voor herbeoordeling: <a class="inline" href="mailto:compliance@sugarspace.app">compliance@sugarspace.app</a></p>
+  </section>
+
+  <footer class="doc">
+    <p><span class="star">★</span> Gemaakt voor de EU — jouw foto blijft van jou</p>
+    <p>© 2026 SugarSpace B.V. — Alle rechten voorbehouden</p>
+    <p>Conform: AVG (2016/679) • EU AI Act (2024/1689) • Digital Services Act (2022/2065) • Richtlijn Oneerlijke Handelspraktijken (2005/29/EG)</p>
+    <p>Versie 2.1 | 30 juni 2026 | Uitsluitend geldig binnen de Europese Unie</p>
+    <div class="review-note"><strong>LET OP:</strong> Laat dit document vóór publicatie controleren door een juridisch adviseur gespecialiseerd in EU-privacyrecht en AI-compliance.</div>
+  </footer>
+
+</div>
+</body>
+</html>
